@@ -45,8 +45,7 @@ export const Navigation = ({
     });
   });
 
-  // for some reason going to 1a causes bad thing
-  const onRoomSelect = async (roomKey: string) => {
+  const onRoomSelect = (roomKey: string) => {
     if (roomKey === selectedRoom) return;
     setRoomSelectorOpen(false);
     setSelectedRoom(roomKey);

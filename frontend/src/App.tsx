@@ -40,7 +40,6 @@ function App() {
       Entities: entities,
     };
 
-    // maybe just have it check to see if the index has changed
     if (entities[0] === level.Entities[0]) {
       updateLevel(updatedLevel);
       // recalculate range if PC entry has changed
@@ -68,26 +67,24 @@ function App() {
         updateTileSet={setTileset}
       />
       <div className={styles.window}>
-        <div className={styles.test}>
-          {level && tileset && sprites && (
-            <>
-              <Canvas
-                paletteType={paletteSelection ? paletteSelection.type : null}
-                paletteValue={paletteSelection ? paletteSelection.value : null}
-                level={level}
-                tileset={tileset}
-                sprites={sprites}
-                updateLevelEntry={updateLevel}
-              />
-              <EntityTable
-                versus={level.Versus}
-                entities={level.Entities}
-                sprites={sprites}
-                updateTable={updateEntities}
-              />
-            </>
-          )}
-        </div>
+        {level && tileset && sprites && (
+          <div className={styles.levelDisplay}>
+            <Canvas
+              paletteType={paletteSelection ? paletteSelection.type : null}
+              paletteValue={paletteSelection ? paletteSelection.value : null}
+              level={level}
+              tileset={tileset}
+              sprites={sprites}
+              updateLevelEntry={updateLevel}
+            />
+            <EntityTable
+              versus={level.Versus}
+              entities={level.Entities}
+              sprites={sprites}
+              updateTable={updateEntities}
+            />
+          </div>
+        )}
         {level && tileset && sprites && (
           <Palette
             tileOptions={tileset.Tiles}

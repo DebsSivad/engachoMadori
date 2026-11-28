@@ -45,30 +45,24 @@ export const EntityTable = ({
   };
 
   return (
-    <>
-      {/* https://www.youtube.com/watch?v=zBHvLTndjNE 
-        for some reason draging and dropping something is causing
-        mouse state to stay as clicked
-      */}
-      <div className={styles.table}>
-        {entities.map((entity, idx) => (
-          <div
-            key={idx}
-            className={`${styles.entry} ${idx === 1 && !versus ? styles.disabled : ""} ${entity.Id < 7 ? styles.draggable : ""}`}
-            onDragStart={() => handleDragStart(idx)}
-            onDragOver={handleDragOver}
-            onDrop={() => handleDrop(idx)}
-          >
-            <div>{idx === 0 ? "PC" : idx > 1 ? "NPC" : "Rival"}</div>
-            {entity.Id < 7 && (
-              <img
-                className={styles.entryIcon}
-                src={`data:image/png;base64,${sprites[entity.Id].Down}`}
-              />
-            )}
-          </div>
-        ))}
-      </div>
-    </>
+    <div className={styles.table}>
+      {entities.map((entity, idx) => (
+        <div
+          key={idx}
+          className={`${styles.entry} ${idx === 1 && !versus ? styles.disabled : ""} ${entity.Id < 7 ? styles.draggable : ""}`}
+          onDragStart={() => handleDragStart(idx)}
+          onDragOver={handleDragOver}
+          onDrop={() => handleDrop(idx)}
+        >
+          <div>{idx === 0 ? "PC" : idx > 1 ? "NPC" : "Rival"}</div>
+          {entity.Id < 7 && (
+            <img
+              className={styles.entryIcon}
+              src={`data:image/png;base64,${sprites[entity.Id].Down}`}
+            />
+          )}
+        </div>
+      ))}
+    </div>
   );
 };

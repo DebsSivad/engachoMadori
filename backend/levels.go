@@ -80,7 +80,7 @@ var (
 
 func displayError(err error, errMessage string) {
 	a := application.Get()
-	slog.Error(errMessage, "err", err)
+	slog.Error(err.Error())
 	a.Dialog.Error().
 		SetMessage(errMessage).
 		Show()
@@ -268,7 +268,7 @@ func (l *Levels) InitTable() error {
 			return err
 		}
 
-		lvl, err := l.initLevel(dataAddr) // maybe send a byte payload instead
+		lvl, err := l.initLevel(dataAddr)
 		lvl.TableAddr = entryAddr
 		lvl.DataAddr = dataAddr
 		lvl.TileSet = tableBytes[i+4]
@@ -279,6 +279,26 @@ func (l *Levels) InitTable() error {
 	l.Table = t
 
 	return nil
+}
+
+func (l *Levels) UnsavedModifications() bool {
+	for _, room := range RoomOrder {
+		if currentRoom, found := l.Table[room]; found {
+			levelKeys := l.GetLevelKeysByRoomKey(room)
+			if len(levelKeys) == 0 {
+				break
+			}
+			for _, levelKey := range levelKeys {
+				if level, found := currentRoom[levelKey]; found {
+					if level.Modified {
+						return true
+					}
+				}
+			}
+		}
+	}
+
+	return false
 }
 
 func (l *Levels) GetLevelByKeys(roomKey, levelKey string) level {
@@ -410,7 +430,6 @@ func (l *Levels) SaveToRom(lvl level, roomKey, levelKey string) {
 		return
 	}
 
-	// this might be fragile
 	levelDataSize += delta
 
 	// update table entry

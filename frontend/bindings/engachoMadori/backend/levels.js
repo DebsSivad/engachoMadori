@@ -91,6 +91,13 @@ export function SaveToRom(lvl, roomKey, levelKey) {
     return $Call.ByID(914686188, lvl, roomKey, levelKey);
 }
 
+/**
+ * @returns {$CancellablePromise<boolean>}
+ */
+export function UnsavedModifications() {
+    return $Call.ByID(1270750057);
+}
+
 // Private type creation functions
 const $$createType0 = $Create.Array($Create.Any);
 const $$createType1 = $models.level.createFrom;

@@ -3,9 +3,10 @@ package main
 import (
 	"embed"
 	"engachoMadori/backend"
-	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime"
 
 	"log"
 
@@ -29,8 +30,6 @@ func setupAppDirectory() (string, error) {
 		if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 			return "", err
 		}
-	} else if err != nil {
-		fmt.Println("already exists")
 	}
 	return dirPath, nil
 }
@@ -39,8 +38,16 @@ func main() {
 
 	directory, err := setupAppDirectory()
 	if err != nil {
-		panic(err)
+		log.Fatal(err)
 	}
+
+	// setup logger
+	f, err := os.OpenFile(filepath.Join(directory, "logfile.txt"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+	slog.SetDefault(slog.New(slog.NewTextHandler(f, nil)))
 
 	graphics := &backend.Gfx{}
 	lvls := &backend.Levels{Directory: directory}
@@ -48,6 +55,26 @@ func main() {
 	app := application.New(application.Options{
 		Name:        "Engacho! Madori",
 		Description: "Create your own Engacho! levels",
+		// closing via the window's close button closes the window before user input
+		// due to this, leaving commented out for now
+		/* ShouldQuit: func() bool {
+			if !lvls.UnsavedModifications() {
+				return true
+			}
+			shouldQuit := false
+			dialog := application.Get().Dialog.Question().
+				SetTitle("Unsaved changes").
+				SetMessage("You still have unsaved changes. What would you like to do?")
+
+			quit := dialog.AddButton("Quit")
+			cancel := dialog.AddButton("Cancel")
+			dialog.SetDefaultButton(cancel)
+			dialog.SetCancelButton(cancel)
+
+			quit.OnClick(func() { shouldQuit = true })
+			dialog.Show()
+			return shouldQuit
+		}, */
 		Services: []application.Service{
 			application.NewService(lvls),
 			application.NewService(graphics),
@@ -61,40 +88,50 @@ func main() {
 	})
 
 	menu := app.NewMenu()
-	menu.Add("Quit").OnClick(func(ctx *application.Context) {
-		app.Quit()
-	})
+
+	if runtime.GOOS == "darwin" {
+		menu.AddRole(application.AppMenu) // macOS only
+	}
+
+	if runtime.GOOS == "windows" {
+		app.Window.NewWithOptions(application.WebviewWindowOptions{
+			UseApplicationMenu: true,
+		})
+	}
 
 	fileMenu := menu.AddSubmenu("File")
 	fileMenu.Add("Open").SetAccelerator("CmdOrCtrl+O").OnClick(func(ctx *application.Context) {
 		path, err := app.Dialog.OpenFile().SetTitle("Select rom").AddFilter("WonderSwan rom file", "*.ws").PromptForSingleSelection()
 		if err != nil {
-			panic(err)
+			slog.Error(err.Error())
+			app.Dialog.Error().SetMessage("failed to open file").Show()
+			return
 		}
 
 		romIO, err := backend.NewRomIO(path)
 		if err != nil {
-			panic(err)
+			slog.Error(err.Error())
+			app.Dialog.Error().SetMessage("failed to open file").Show()
+			return
 		}
 		lvls.RomIO = romIO
 		graphics.RomIO = romIO
 
 		if err := graphics.InitGfx(); err != nil {
-			//slog.Error("failed to initialize assets", "err", err)
-			panic(err)
+			slog.Error(err.Error())
+			app.Dialog.Error().SetMessage("failed to initialize level graphics").Show()
 			return
 		}
 		if err := graphics.InitSprites(); err != nil {
-			//slog.Error("failed to initialize assets", "err", err)
-			panic(err)
+			slog.Error(err.Error())
+			app.Dialog.Error().SetMessage("failed to initialize character graphics").Show()
 			return
 		}
 		if err := lvls.InitTable(); err != nil {
-			//slog.Error("failed to initialize levels", "err", err)
-			panic(err)
+			slog.Error(err.Error())
+			app.Dialog.Error().SetMessage("failed to initialize level data").Show()
 			return
 		}
-		// sprites doubles with dev reload
 		app.Event.Emit("sprites_processed", graphics.Sprites)
 		app.Event.Emit("room_options", backend.RoomOrder)
 		app.Event.Emit("default_level", lvls.Table["14"]["f8072"])
@@ -103,21 +140,14 @@ func main() {
 	app.Menu.Set(menu)
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:     "Engacho! Madori",
-		Width:     890,
-		Height:    605,
-		MinWidth:  675,
-		MinHeight: 510,
-		/*Mac: application.MacWindow{
-			InvisibleTitleBarHeight: 50,
-			Backdrop:                application.MacBackdropTranslucent,
-			TitleBar:                application.MacTitleBarHiddenInset,
-		},*/
+		Title:            "Engacho! Madori",
+		Width:            890,
+		Height:           610,
+		MinWidth:         675,
+		MinHeight:        510,
 		BackgroundColour: application.NewRGB(27, 38, 54),
 	})
 
-	// Run the application. This blocks until the application has been exited.
-	// If an error occurred while running the application, log it and exit.
 	if err := app.Run(); err != nil {
 		log.Fatal(err)
 	}

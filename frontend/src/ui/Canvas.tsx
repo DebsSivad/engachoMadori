@@ -57,17 +57,19 @@ const LayoutLayer = ({
   updateLevelEntry,
 }: CanvasProps) => {
   const [mouseState, setMouseState] = useState(false);
-  const handleMouseDown = (event: MouseEvent) => {
+  const handleMouseDown = (event: MouseEvent) =>
     setMouseState(event.button === 0);
-  };
   const handleMouseUp = () => setMouseState(false);
+
   useEffect(() => {
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("drop", handleMouseUp);
 
     return () => {
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("drop", handleMouseUp);
     };
   });
 
@@ -106,9 +108,6 @@ const LayoutLayer = ({
             Id: paletteValue,
           };
         } else {
-          // I am goddamn sure that findlastindex is supported with estarget as ESNext
-          // I get no errors from the ide, but dumbass wails can't find it when trying to compile
-          // so different approach
           const newEntityIdx = level.Entities.findIndex(
             (entity: entity, idx) =>
               level.Versus

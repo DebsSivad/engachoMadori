@@ -47,10 +47,6 @@ Contains the tiles and characters available to be used on the canvas. Tiles can 
 
 The eraser is capable of erasing both tiles and characters and can be dragged across the canvas while holding down left click similar to tiles
 
-## Known bugs
-
-- Dragging and dropping a character on the list below the canvas will result in the brush being active for tile options in the palette, including the eraser, until you click again
-
 ## Future additions/imporvements
 
 - Improved code structure
@@ -58,6 +54,14 @@ The eraser is capable of erasing both tiles and characters and can be dragged ac
 - Ability to unlock all levels from the start
 - Switching between regular and _Vs Com_ style levels (may or may not be possible, needs more research)
 - Potential Playstation version support (needs more research)
+
+## Building/running from source
+
+Information on running wails apps can be found in the wails' [documentation](https://wails.io/)
+
+## Notes
+
+I do not have access to a flashcart, so nothing has been confirmed on real hardware
 
 ## AI usage
 

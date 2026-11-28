@@ -165,6 +165,9 @@ func (g *Gfx) createTileSetAssets(tiles []image.Image) error {
 }
 
 func (g *Gfx) InitGfx() error {
+	// clear sprites (needed for dev)
+	g.TileSets = []TileSet{}
+
 	romData := g.RomIO.GetByteReader()
 	gfxTableBytes := make([]byte, BG_GFX_T_ENTRY_COUNT*BG_GFX_T_ENTRY_SIZE)
 	if _, err := romData.ReadAt(gfxTableBytes, BG_GFX_T_START_ADDR); err != nil {
@@ -195,6 +198,8 @@ func (g *Gfx) InitGfx() error {
 }
 
 func (g *Gfx) InitSprites() error {
+	// clear sprites (needed for dev)
+	g.Sprites = []Sprite{}
 	gameRom := g.RomIO.GetByteReader()
 
 	shadowBytes := make([]byte, SPRITE_SHADOW_SIZE)
