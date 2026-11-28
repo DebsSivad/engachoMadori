@@ -2,9 +2,11 @@
 
 An application for creating custom levels in _Engacho! for WonderSwan_.
 
+<img width="889" height="641" alt="スクリーンショット 2026-11-24 22 47 00" src="https://github.com/user-attachments/assets/a690892a-25f8-4141-9e58-63bf60ef0195" />
+
 ## Getting started
 
-1. Open up a legally obtained copy of _Engacho! for WonderSwan_ using either `open` from the `file` dropdown menu, or Cmd+O/Ctrl+0
+1. Open up a legally obtained copy of _Engacho! for WonderSwan_ using either `open` from the `file` dropdown menu, or Cmd+O/Ctrl+O
 2. Navigate to your preferred level and begin editing
 3. Once satisfied, click `Save to rom`
 4. Open the saved rom in the emulator of your choice
