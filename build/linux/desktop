@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=Engacho! Madori
+Comment=A program for creating custom levels in Engacho! for WonderSwan
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/engachoMadori %u
+Terminal=false
+Type=Application
+Icon=engachoMadori
+Categories=Utility;
+StartupWMClass=engachoMadori
+
+ 

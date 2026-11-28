@@ -1,0 +1,65 @@
+.pane {
+  display: flex;
+  flex-direction: column;
+  width: 20%;
+  gap: 5px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: auto;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+  grid-gap: 5px;
+}
+
+.option {
+  image-rendering: pixelated;
+  min-width: 48px;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  border: 2px solid transparent;
+  aspect-ratio: 1;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.tile {
+  display: flex;
+  image-rendering: pixelated;
+  width: 100%;
+  height: auto;
+  min-width: 48px;
+  aspect-ratio: 2 / 1;
+  border: 2px solid transparent;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  -webkit-user-drag: none;
+}
+
+.entity {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  -webkit-user-drag: none;
+}
+
+.selected {
+  border: 2px solid darkred;
+}

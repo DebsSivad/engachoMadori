@@ -1,0 +1,17 @@
+{
+	"fixed": {
+		"file_version": "0.0.1",
+		"product_version": "0.0.1"
+	},
+	"info": {
+		"0409": {
+			"FileVersion": "0.0.1",
+			"ProductVersion": "0.0.1",
+			"CompanyName": "DebsSivad",
+			"FileDescription": "A program for creating custom levels in Engacho! for WonderSwan",
+			"LegalCopyright": "(c) 2026, DebsSivad",
+			"ProductName": "Engacho! Madori",
+			"Comments": "Some Product Comments"
+		}
+	}
+}
