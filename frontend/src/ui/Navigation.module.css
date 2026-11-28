@@ -1,0 +1,51 @@
+.levelNav {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 5px;
+  z-index: 10;
+  border-bottom: 1px solid darkslategrey;
+  padding: 5px;
+}
+
+.selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 1.5em;
+  background-color: dimgray;
+  border: 1px black;
+  cursor: pointer;
+}
+
+.hexOptions {
+  min-width: 2em;
+}
+
+.addrOptions {
+  min-width: 4em;
+}
+
+.selectorDropdown {
+  display: flex;
+  position: absolute;
+  top: 1.5em;
+  flex-direction: column;
+  max-height: 6em;
+  overflow-y: scroll;
+  background-color: gray;
+  width: 100%;
+  scrollbar-width: none;
+}
+
+.selectorOption {
+  width: 100%;
+  align-self: center;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.selectorOption:hover {
+  background-color: dimgray;
+}

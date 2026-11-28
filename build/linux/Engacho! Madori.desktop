@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=engacho! Madori
+Exec=engacho! Madori
+Icon=engacho! Madori
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

@@ -1,0 +1,75 @@
+.canvas {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  aspect-ratio: 14 / 9;
+
+  width: 100%;
+  min-width: 448px;
+
+  height: auto;
+}
+
+.background {
+  image-rendering: pixelated;
+  grid-column: 1;
+  grid-row: 1;
+
+  aspect-ratio: 14 / 9;
+  width: 100%;
+  height: auto;
+
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+.layoutLayer {
+  position: absolute;
+  display: grid;
+  width: 100%;
+  height: auto;
+  bottom: 0;
+
+  aspect-ratio: 7 / 4; /* aspect ratio for one tile (16px) removed */
+  grid-column: 1;
+  grid-row: 1;
+
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.tile {
+  display: flex;
+  position: relative;
+  min-width: 32px;
+  min-height: 16px;
+  aspect-ratio: 2 / 1;
+}
+
+.sprite {
+  display: flex;
+  position: absolute;
+  width: 75%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 37.5%;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+.tileBackground {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}

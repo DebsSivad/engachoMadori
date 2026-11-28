@@ -1,0 +1,19 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.window {
+  display: flex;
+  gap: 5px;
+  padding: 0 5px 5px 5px;
+}
+
+.test {
+  display: flex;
+  min-width: 448px;
+  gap: 5px;
+  width: 80%;
+  flex-direction: column;
+}

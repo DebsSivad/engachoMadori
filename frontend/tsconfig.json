@@ -1,0 +1,45 @@
+/** 
+ * This file tells your IDE where the root of your JavaScript project is, and sets some
+ * options that it can use to provide autocompletion and other features.  
+ */
+/**{
+  "compilerOptions": {
+    "allowJs": true,
+    "moduleResolution": "bundler",
+
+    "target": "ESNext",
+    "module": "ESNext",
+    "resolveJsonModule": true,
+
+    "checkJs": false,
+    "strict": true,
+    "skipLibCheck": true,
+  },
+  "include": ["src", "bindings"]
+}*/
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": false,
+    "noImplicitAny": false,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "bindings"],
+}

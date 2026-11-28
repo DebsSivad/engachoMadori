@@ -1,0 +1,35 @@
+.table {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(1, 1fr);
+  min-width: 0px;
+  min-height: 0px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.disabled {
+  color: gray;
+}
+
+.entryIcon {
+  display: flex;
+  image-rendering: pixelated;
+
+  min-width: 24px;
+  min-height: auto;
+  aspect-ratio: 1 / 1;
+}
