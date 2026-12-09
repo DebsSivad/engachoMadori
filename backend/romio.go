@@ -3,8 +3,10 @@ package backend
 import (
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"io"
 	"os"
+	"slices"
 )
 
 type RomIO interface {
@@ -29,10 +31,27 @@ func NewRomIO(filename string) (*romIO, error) {
 		return nil, err
 	}
 
+	if !checkRomFooter(buffer) {
+		return nil, errors.New("Invalid ROM footer")
+	}
+
 	return &romIO{
 		contents: buffer,
 		filename: filename,
 	}, nil
+}
+
+var engachoFooter = []byte{
+	0xea, 0x60, 0x10, 0x00,
+	0xf0, 0x00, 0x1e, 0x00,
+	0x01, 0x00, 0x03, 0x10,
+	0x04, 0x00, 0xbc, 0x38,
+}
+
+func checkRomFooter(buffer []byte) bool {
+	romFooter := buffer[len(buffer)-len(engachoFooter):]
+
+	return slices.Equal(engachoFooter, romFooter)
 }
 
 func (r *romIO) GetByteReader() *bytes.Reader {
