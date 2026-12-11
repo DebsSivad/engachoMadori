@@ -3,6 +3,7 @@ package main
 import (
 	"embed"
 	"engachoMadori/backend"
+	"fmt"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -111,7 +112,7 @@ func main() {
 		romIO, err := backend.NewRomIO(path)
 		if err != nil {
 			slog.Error(err.Error())
-			app.Dialog.Error().SetMessage("failed to open file").Show()
+			app.Dialog.Error().SetMessage(fmt.Sprintf("failed to open file:\n%s", err.Error())).Show()
 			return
 		}
 		lvls.RomIO = romIO
